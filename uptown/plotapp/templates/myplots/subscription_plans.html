@@ -1,0 +1,187 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subscription Plans</title>
+
+    <style>
+        body {
+            background: #f2f7ff;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-block;
+            background: #444;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #000;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .plans {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .plan-card {
+            height: 300px;
+            width: 32%;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .active-plan {
+            border: 3px solid #4CAF50;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+        }
+
+        .current-badge {
+            background: #4CAF50;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 13px;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+        }
+
+        .expiry-text {
+            background: #e8fff0;
+            color: #2d8a3e;
+            padding: 5px;
+            font-size: 13px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .choose-btn {
+            width: 90%;
+            background: #007bff;
+            color: white;
+        }
+
+        .choose-btn:hover {
+            background: #0056b3;
+        }
+
+        .disabled-btn {
+            background: #cccccc;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Back to Home Button -->
+    <a href="{% url 'uptownapp:index_page' %}" class="back-btn">← Back to Home</a>
+
+    <!-- Success Message -->
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="alert">{{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <h2>Choose Your Subscription Plan</h2>
+
+    <div class="plans">
+
+        {% for plan in plans %}
+        <div class="plan-card 
+            {% if user_plan and user_plan.plan.plantype == plan.plantype %}active-plan{% endif %}">
+
+            {% if user_plan and user_plan.plan.plantype == plan.plantype %}
+                <span class="current-badge">Your Plan</span>
+
+                {% if days_left %}
+                    <p class="expiry-text">Expires in <strong>{{ days_left }}</strong> days</p>
+                {% endif %}
+            {% endif %}
+
+            <h3>{{ plan.plantype|title }} Plan</h3>
+            <p class="price">₹{{ plan.price }}</p>
+            <p>{{ plan.description }}</p>
+
+            {% if user_plan and user_plan.plan.plantype == plan.plantype %}
+                <button class="btn disabled-btn" disabled>Current Plan</button>
+
+            {% elif user_plan and user_plan.plan.plantype == 'premium' %}
+                <button class="btn disabled-btn" disabled>You Already Have Premium</button>
+
+            {% else %}
+                <a href="{% url 'plotapp:buy_subscription' plan.id %}" class="btn choose-btn">Choose Plan</a>
+            {% endif %}
+
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlotZone - Register</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: url("{% static 'images/bg_1.jpg' %}") no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .register-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 500px;
+      height: 800px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .btn-custom {
+      background-color: #007bff;
+      color: white;
+      width: 100%;
+    }
+
+    .btn-custom:hover {
+      background-color: #0056b3;
+    }
+
+      .btn-back {
+      background-color: #6c757d;
+      color: white;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-back:hover {
+      background-color: #82a2bb;
+    }
+
+
+    .text-center a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .text-center a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="register-container">
+    <h2>Create Account</h2>
+    <form method="POST" action="{% url 'uptownapp:registeruser' %}">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" class="form-control" id="username" name="username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+      </div>
+
+       <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="text" class="form-control" id="phone" name="phone" pattern="[0-9]{10}" placeholder="Enter 10-digit number" required>
+      </div>
+
+       <div class="form-group">
+        <label for="address">Address</label>
+        <textarea class="form-control" id="address" name="address" rows="2" placeholder="Enter your address" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="password1">Password</label>
+        <input type="password" class="form-control" id="password1" name="password1" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password2">Confirm Password</label>
+        <input type="password" class="form-control" id="password2" name="password2" required>
+      </div>
+
+      <button type="submit" class="btn btn-custom">Register</button>
+
+      <p class="text-center mt-3">Already have an account?
+        <a href="{% url 'uptownapp:login_page' %}">Login here</a>
+      </p>
+      <a href="{% url 'uptownapp:index_page' %}" class="btn btn-back">Back to Home</a>
+    </form>
+    {% if messages %}
+      <div class="mt-3">
+        {% for message in messages %}
+          <div class="alert alert-danger" role="alert">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+</body>
+
+</html>

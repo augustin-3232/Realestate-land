@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8edf2 100%);
+            font-family: "Inter", sans-serif;
+            color: #2c3e50;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            height: 100vh;
+            width: 280px;
+            background: linear-gradient(180deg, #1a2332 0%, #0f1419 100%);
+            color: #fff;
+            position: fixed;
+            padding: 40px 0;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sidebar h4 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-family: "Playfair Display", serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #e8b86d;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .sidebar h4 i {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 32px;
+            color: #e8b86d;
+        }
+
+        .sidebar a {
+            color: rgba(255,255,255,0.7);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 30px;
+            margin: 8px 20px;
+            border-radius: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 15px;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: #e8b86d;
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar a i {
+            width: 22px;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background: rgba(232, 184, 109, 0.1);
+            color: #e8b86d;
+            transform: translateX(5px);
+        }
+
+        .sidebar a:hover::before {
+            transform: scaleY(1);
+        }
+
+        .sidebar a:hover i {
+            transform: scale(1.1);
+        }
+
+        .active-menu {
+            background: rgba(232, 184, 109, 0.15) !important;
+            color: #e8b86d !important;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(232, 184, 109, 0.2);
+        }
+
+        .active-menu::before {
+            transform: scaleY(1);
+        }
+
+        /* Main content */
+        .main {
+            margin-left: 280px;
+            padding: 40px 50px;
+        }
+
+        .main h2 {
+            font-family: "Playfair Display", serif;
+            font-weight: 700;
+            color: #1a2332;
+            margin-bottom: 40px;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .main h2 i {
+            color: #e8b86d;
+        }
+
+        /* Card Boxes */
+        .card-box {
+            border-radius: 16px;
+            padding: 30px;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .card-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+        }
+
+        .card-box:hover::before {
+            opacity: 1;
+        }
+
+        .card-box h4 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .card-box h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .bg1 { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .bg2 { 
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .bg3 { 
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .bg4 { 
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        /* Chart and Table Boxes */
+        .chart-box, .table-box {
+            background: #fff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .chart-box:hover, .table-box:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .chart-box h4, .table-box h4 {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            color: #1a2332;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+        }
+
+        .chart-box h4 i, .table-box h4 i {
+            color: #e8b86d;
+            font-size: 20px;
+        }
+
+        /* Table Styling */
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+        }
+
+        .table thead th {
+            border: none;
+            padding: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(232, 184, 109, 0.08);
+        }
+
+        .table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(0,0,0,0.02);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+                overflow: hidden;
+            }
+            
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h4><i class="fas fa-user-shield"></i>ADMIN</h4>
+
+    <a href="#" class="active-menu"><i class="fas fa-chart-line"></i> Dashboard</a>
+
+    <a href="{% url 'adminapp:user_list' %}">
+        <i class="fas fa-users"></i> Users
+    </a>
+
+    <a href="{% url 'adminapp:admin_plots' %}"><i class="fas fa-map"></i> Plots</a>
+  
+    <a href="{% url 'adminapp:subscription_list' %}"><i class="fas fa-crown"></i> Subscriptions</a>
+
+    <a href="#"><i class="fas fa-gear"></i> Settings</a>
+
+    <a href="{% url 'adminapp:admin_logout' %}">
+    <i class="fas fa-right-from-bracket"></i> Logout
+</a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <h2><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h2>
+
+    <!-- STAT CARDS -->
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box bg1">
+                <h4>Total Users</h4>
+                <h2>{{ total_users }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box bg2">
+                <h4>Total Plots</h4>
+                <h2>{{ total_plots }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box bg3">
+                <h4>Subscriptions</h4>
+                <h2>{{ total_subscriptions }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box bg4">
+                <h4>Revenue</h4>
+                <h2>₹{{ revenue }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHART SECTION -->
+    <div class="chart-box mt-4">
+        <h4><i class="fas fa-chart-area"></i> Monthly Activity</h4>
+        <canvas id="activityChart" height="100"></canvas>
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="table-box mt-4">
+        <h4><i class="fas fa-users-line"></i> Recent Users</h4>
+
+        <table class="table table-striped mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>user id</th>
+                    <th><i class="fas fa-user"></i> Name</th>
+                    <th><i class="fas fa-envelope"></i> Email</th>
+                    <th><i class="fas fa-calendar"></i> Joined</th>
+                    <th><i class="fas fa-calendar"></i> Plan</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.date_joined|date:"Y-m-d" }}</td>
+                    <td>
+        {% if user.usersubscription %}
+            <span class="badge bg-success">
+                {{ user.usersubscription.plan.plantype|title }}
+            </span>
+        {% else %}
+            <span class="badge bg-primary">Free</span>
+        {% endif %}
+    </td>
+                    
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+<!-- BOOTSTRAP + CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('activityChart');
+
+    const labels = {{ months|safe }};
+    const dataValues = {{ plot_counts|safe }};
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Plots Uploaded Per Month',
+                data: dataValues,
+                borderColor: '#e8b86d',
+                backgroundColor: 'rgba(232, 184, 109, 0.15)',
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true,
+                pointRadius: 5,
+                pointBackgroundColor: '#e8b86d'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+
+
+</body>
+</html>

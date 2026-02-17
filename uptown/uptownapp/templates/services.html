@@ -1,0 +1,309 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Our Services - PlotZone</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:200,300,400,600,700,800,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css'%}">
+    <link rel="stylesheet" href="{% static 'css/animate.css'%}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css'%}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css'%}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css'%}">
+    <link rel="stylesheet" href="{% static 'css/aos.css'%}">
+    <link rel="stylesheet" href="{% static 'css/ionicons.min.css'%}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css'%}">
+    <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css'%}">
+    <link rel="stylesheet" href="{% static 'css/flaticon.css'%}">
+    <link rel="stylesheet" href="{% static 'css/icomoon.css'%}">
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+  </head>
+
+  <body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="{%url 'uptownapp:index_page'%}">PlotZone</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav">
+          <span class="oi oi-menu"></span> Menu
+        </button>
+
+        <div class="collapse navbar-collapse" id="ftco-nav">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item"><a href="{%url 'uptownapp:index_page'%}" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="{%url 'uptownapp:about_page'%}" class="nav-link">About</a></li>
+            <li class="nav-item"><a href="{%url 'uptownapp:plots_page'%}" class="nav-link">Plots</a></li>
+            <li class="nav-item active"><a href="{%url 'uptownapp:services_page'%}" class="nav-link">Services</a></li>
+            <li class="nav-item"><a href="{%url 'uptownapp:contact_page'%}" class="nav-link">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="hero-wrap hero-wrap-2" style="background-image: url('../static/images/bg_1.jpg');" data-stellar-background-ratio="0.5">
+      <div class="overlay"></div>
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-end justify-content-center">
+          <div class="col-md-9 ftco-animate pb-5 text-center">
+            <h1 class="mb-3 bread">Our Services</h1>
+            <p class="breadcrumbs"><span class="mr-2"><a href="{%url 'uptownapp:index_page'%}">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Services <i class="ion-ios-arrow-forward"></i></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Overview -->
+    <section class="ftco-section">
+      <div class="container">
+        <div class="row justify-content-center mb-5">
+          <div class="col-md-8 text-center heading-section ftco-animate">
+            <span class="subheading">What We Offer</span>
+            <h2 class="mb-4">Comprehensive Land Solutions</h2>
+            <p>From buying to selling, documentation to development — we provide end-to-end services for all your land needs.</p>
+          </div>
+        </div>
+
+        <!-- Main Services -->
+        <div class="row">
+          <div class="col-md-6 col-lg-4 d-flex ftco-animate">
+            <div class="services-wrap text-center" style="background-color: #F8F9FA; border: 2px solid #2D6A4F; padding: 30px; margin-bottom: 30px;">
+              <div class="icon d-flex align-items-center justify-content-center" style="background-color: #2D6A4F; width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%;">
+                <span class="flaticon-map" style="font-size: 40px; color: #fff;"></span>
+              </div>
+              <h3 style="color: #2D6A4F;">Verified Land Listings</h3>
+              <p>Browse through hundreds of legally verified plots with clear ownership documents, boundary markers, and accurate measurements. Every property is thoroughly checked before listing.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex ftco-animate">
+            <div class="services-wrap text-center" style="background-color: #F8F9FA; border: 2px solid #2D6A4F; padding: 30px; margin-bottom: 30px;">
+              <div class="icon d-flex align-items-center justify-content-center" style="background-color: #2D6A4F; width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%;">
+                <span class="flaticon-handshake" style="font-size: 40px; color: #fff;"></span>
+              </div>
+              <h3 style="color: #2D6A4F;">Buy & Sell Assistance</h3>
+              <p>Whether you're buying your first plot or selling land, our experts guide you through negotiations, paperwork, and legal formalities to ensure smooth transactions.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex ftco-animate">
+            <div class="services-wrap text-center" style="background-color: #F8F9FA; border: 2px solid #2D6A4F; padding: 30px; margin-bottom: 30px;">
+              <div class="icon d-flex align-items-center justify-content-center" style="background-color: #2D6A4F; width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%;">
+                <span class="flaticon-file" style="font-size: 40px; color: #fff;"></span>
+              </div>
+              <h3 style="color: #2D6A4F;">Legal Documentation</h3>
+              <p>Complete assistance with title verification, sale deed preparation, registration, mutation, and all legal documentation required for safe property transactions.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex ftco-animate">
+            <div class="services-wrap text-center" style="background-color: #F8F9FA; border: 2px solid #2D6A4F; padding: 30px; margin-bottom: 30px;">
+              <div class="icon d-flex align-items-center justify-content-center" style="background-color: #2D6A4F; width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%;">
+                <span class="flaticon-idea" style="font-size: 40px; color: #fff;"></span>
+              </div>
+              <h3 style="color: #2D6A4F;">Layout & Planning</h3>
+              <p>Professional architectural consultation to help design your ideal residential or commercial layout based on plot dimensions, local regulations, and your requirements.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex ftco-animate">
+            <div class="services-wrap text-center" style="background-color: #F8F9FA; border: 2px solid #2D6A4F; padding: 30px; margin-bottom: 30px;">
+              <div class="icon d-flex align-items-center justify-content-center" style="background-color: #2D6A4F; width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%;">
+                <span class="flaticon-forest" style="font-size: 40px; color: #fff;"></span>
+              </div>
+              <h3 style="color: #2D6A4F;">Agricultural Plots</h3>
+              <p>Specialized services for farm land, including soil testing, irrigation feasibility, crop suitability analysis, and government scheme assistance for farmers.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex ftco-animate">
+            <div class="services-wrap text-center" style="background-color: #F8F9FA; border: 2px solid #2D6A4F; padding: 30px; margin-bottom: 30px;">
+              <div class="icon d-flex align-items-center justify-content-center" style="background-color: #2D6A4F; width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%;">
+                <span class="flaticon-loan" style="font-size: 40px; color: #fff;"></span>
+              </div>
+              <h3 style="color: #2D6A4F;">Loan Assistance</h3>
+              <p>Connect with leading banks and financial institutions for land loans. We help with documentation, valuation, and loan processing to secure the best rates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="ftco-section bg-light">
+      <div class="container">
+        <div class="row justify-content-center mb-5">
+          <div class="col-md-8 text-center heading-section ftco-animate">
+            <span class="subheading">Why PlotZone</span>
+            <h2 class="mb-4">Your Trusted Land Partner</h2>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 ftco-animate">
+            <div class="media block-6 d-flex" style="margin-bottom: 30px;">
+              <div class="icon d-flex justify-content-center align-items-center" style="background-color: #2D6A4F; min-width: 60px; height: 60px; border-radius: 50%; margin-right: 20px;">
+                <span class="icon-check" style="color: #fff; font-size: 24px;"></span>
+              </div>
+              <div class="media-body">
+                <h3 style="color: #2D6A4F;">100% Verified Properties</h3>
+                <p>Every plot undergoes rigorous verification including title check, boundary survey, and legal clearance before being listed on our platform.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 ftco-animate">
+            <div class="media block-6 d-flex" style="margin-bottom: 30px;">
+              <div class="icon d-flex justify-content-center align-items-center" style="background-color: #2D6A4F; min-width: 60px; height: 60px; border-radius: 50%; margin-right: 20px;">
+                <span class="icon-check" style="color: #fff; font-size: 24px;"></span>
+              </div>
+              <div class="media-body">
+                <h3 style="color: #2D6A4F;">Transparent Pricing</h3>
+                <p>No hidden charges or surprise fees. We believe in honest dealing with clear pricing structure and detailed cost breakdowns.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 ftco-animate">
+            <div class="media block-6 d-flex" style="margin-bottom: 30px;">
+              <div class="icon d-flex justify-content-center align-items-center" style="background-color: #2D6A4F; min-width: 60px; height: 60px; border-radius: 50%; margin-right: 20px;">
+                <span class="icon-check" style="color: #fff; font-size: 24px;"></span>
+              </div>
+              <div class="media-body">
+                <h3 style="color: #2D6A4F;">Expert Consultation</h3>
+                <p>Our team of experienced real estate professionals and legal advisors provide personalized guidance throughout your land journey.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 ftco-animate">
+            <div class="media block-6 d-flex" style="margin-bottom: 30px;">
+              <div class="icon d-flex justify-content-center align-items-center" style="background-color: #2D6A4F; min-width: 60px; height: 60px; border-radius: 50%; margin-right: 20px;">
+                <span class="icon-check" style="color: #fff; font-size: 24px;"></span>
+              </div>
+              <div class="media-body">
+                <h3 style="color: #2D6A4F;">Fast Processing</h3>
+                <p>Quick turnaround time for documentation and registration. Most transactions are completed within 7-15 working days.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="ftco-section">
+      <div class="container">
+        <div class="row justify-content-center mb-5">
+          <div class="col-md-8 text-center heading-section ftco-animate">
+            <span class="subheading">How It Works</span>
+            <h2 class="mb-4">Simple Steps to Own Your Plot</h2>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-3 text-center ftco-animate">
+            <div class="process-step" style="padding: 30px;">
+              <div class="step-number" style="background-color: #2D6A4F; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 24px; font-weight: bold;">1</div>
+              <h4 style="color: #2D6A4F;">Browse Plots</h4>
+              <p>Search our verified listings by location, size, budget, and purpose to find your ideal land.</p>
+            </div>
+          </div>
+          <div class="col-md-3 text-center ftco-animate">
+            <div class="process-step" style="padding: 30px;">
+              <div class="step-number" style="background-color: #2D6A4F; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 24px; font-weight: bold;">2</div>
+              <h4 style="color: #2D6A4F;">Site Visit</h4>
+              <p>Schedule a free site visit with our team to inspect the plot and surrounding area.</p>
+            </div>
+          </div>
+          <div class="col-md-3 text-center ftco-animate">
+            <div class="process-step" style="padding: 30px;">
+              <div class="step-number" style="background-color: #2D6A4F; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 24px; font-weight: bold;">3</div>
+              <h4 style="color: #2D6A4F;">Documentation</h4>
+              <p>We handle all legal paperwork including verification, agreements, and registration.</p>
+            </div>
+          </div>
+          <div class="col-md-3 text-center ftco-animate">
+            <div class="process-step" style="padding: 30px;">
+              <div class="step-number" style="background-color: #2D6A4F; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 24px; font-weight: bold;">4</div>
+              <h4 style="color: #2D6A4F;">Own Your Plot</h4>
+              <p>Complete the payment and receive your registered documents — you're now a landowner!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="ftco-section ftco-no-pt" style="background-color: #2D6A4F; padding: 60px 0;">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-8 text-center">
+            <h2 style="color: #fff; margin-bottom: 20px;">Ready to Find Your Perfect Plot?</h2>
+            <p style="color: #F8F9FA; font-size: 18px; margin-bottom: 30px;">Let our experts help you make the right investment decision</p>
+            <p>
+              <a href="{%url 'uptownapp:contact_page'%}" class="btn py-3 px-5" style="background-color: #fff; color: #2D6A4F; font-weight: bold;">Contact Us Today</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="ftco-footer ftco-section" style="background-color: #F8F9FA; color: #2D6A4F;">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-md-4 mb-4">
+            <h2 class="ftco-heading-2" style="color: #2D6A4F;">PlotZone</h2>
+            <p style="color: #555;">Discover verified plots and land opportunities across Kerala with ease and confidence.</p>
+            <p><a href="#" class="btn py-2 px-3" style="background-color: #2D6A4F; color: #fff; border-radius: 5px;">Explore Plots</a></p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h2 class="ftco-heading-2" style="color: #2D6A4F;">Quick Links</h2>
+            <ul class="list-unstyled">
+              <li><a href="{%url 'uptownapp:index_page'%}" class="py-1 d-block" style="color: #40916C;">Home</a></li>
+              <li><a href="{%url 'uptownapp:plots_page'%}" class="py-1 d-block" style="color: #40916C;">Plots</a></li>
+              <li><a href="{%url 'uptownapp:about_page'%}" class="py-1 d-block" style="color: #40916C;">About</a></li>
+              <li><a href="{%url 'uptownapp:contact_page'%}" class="py-1 d-block" style="color: #40916C;">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h2 class="ftco-heading-2" style="color: #2D6A4F;">Contact Us</h2>
+            <ul class="list-unstyled" style="color: #555;">
+              <li><span class="icon icon-map-marker"></span> Trivandrum, Kerala, India</li>
+              <li><span class="icon icon-phone"></span> +91 98765 43210</li>
+              <li><span class="icon icon-envelope"></span> info@plotzone.com</li>
+            </ul>
+            <div class="mt-3">
+              <a href="#" class="mr-3"><span class="icon-facebook" style="color: #2D6A4F;"></span></a>
+              <a href="#" class="mr-3"><span class="icon-twitter" style="color: #2D6A4F;"></span></a>
+              <a href="#" class="mr-3"><span class="icon-instagram" style="color: #2D6A4F;"></span></a>
+            </div>
+          </div>
+        </div>
+        <hr style="border-top: 1px solid #40916C;">
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <p style="color: #555;">© 2025 <strong style="color: #2D6A4F;">PlotZone</strong>. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="{% static 'js/jquery.min.js'%}"></script>
+    <script src="{% static 'js/jquery-migrate-3.0.1.min.js'%}"></script>
+    <script src="{% static 'js/popper.min.js'%}"></script>
+    <script src="{% static 'js/bootstrap.min.js'%}"></script>
+    <script src="{% static 'js/jquery.easing.1.3.js'%}"></script>
+    <script src="{% static 'js/jquery.waypoints.min.js'%}"></script>
+    <script src="{% static 'js/jquery.stellar.min.js'%}"></script>
+    <script src="{% static 'js/owl.carousel.min.js'%}"></script>
+    <script src="{% static 'js/jquery.magnific-popup.min.js'%}"></script>
+    <script src="{% static 'js/aos.js'%}"></script>
+    <script src="{% static 'js/jquery.animateNumber.min.js'%}"></script>
+    <script src="{% static 'js/bootstrap-datepicker.js'%}"></script>
+    <script src="{% static 'js/scrollax.min.js'%}"></script>
+    <script src="{% static 'js/main.js'%}"></script>
+  </body>
+</html>

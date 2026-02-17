@@ -1,0 +1,67 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+     {% if messages %}
+        {% for msg in messages %}
+            <div class="alert">{{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <h2 class="mb-4">User Details</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4>{{ user_details.username }}</h4>
+            <p><strong>Email:</strong> {{ user_details.email }}</p>
+            <p><strong>Phone:</strong> {{ user_details.phone_number }}</p>
+            <p><strong>Date Joined:</strong> {{ user_details.date_joined|date:"Y-m-d H:i" }}</p>
+            <p><strong>Status:</strong>
+                {% if user_details.is_active %}
+                    <span class="badge bg-success">Active</span>
+                {% else %}
+                    <span class="badge bg-danger">Suspended</span>
+                {% endif %}
+            </p>
+
+            
+        </div>
+    </div>
+
+    <h3>Plots Uploaded by {{ user_details.username }}</h3>
+
+    {% if plots %}
+    <table class="table table-bordered table-striped mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Location</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Uploaded On</th>
+                <th>View Plot</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in plots %}
+            <tr>
+                <td>{{ p.title }}</td>
+                <td>{{ p.location }}</td>
+                <td>{{ p.price }}</td>
+                <td>{{ p.status }}</td>
+                <td>{{ p.date|date:"Y-m-d" }}</td>
+                <td>
+                    <a href="{% url 'adminapp:plot_detail_admin' p.id %}" class="btn btn-info btn-sm">View</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No plots uploaded by this user.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
